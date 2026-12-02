@@ -178,3 +178,12 @@ try { var h = document.querySelector(".hero"), o = new IntersectionObserver(func
         d.addEventListener('keydown', function (e) { if (pm.hidden) return; if (e.key === 'Escape') { close(); return } if (e.key === 'Tab') { var f = [].slice.call(dlg.querySelectorAll('button')).filter(function (x) { return !x.disabled && x.offsetParent !== null }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && d.activeElement === a) { e.preventDefault(); z.focus() } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus() } } });
     } catch (e) { }
 })()
+
+// Campus comparison slider
+document.querySelectorAll('.campus-compare .compare-range').forEach((range) => {
+    const container = range.closest('.campus-compare');
+    if (!container) return;
+    const update = () => container.style.setProperty('--pos', `${range.value}%`);
+    range.addEventListener('input', update);
+    update();
+});
