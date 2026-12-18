@@ -124,7 +124,7 @@ export async function onRequestPost(context) {
     }
 
     // 6. Build Structured Email Data
-    const emailSubject = `NextGen Academy - New ${formTitle} from ${parentName}`;
+    const emailSubject = `NextGen Educational Center - New ${formTitle} from ${parentName}`;
     const submissionDate = new Date().toLocaleString('en-US', { timeZoneName: 'short' });
     const childName = mode === 'admission' ? clean(data.child) : null;
     const grade = mode === 'admission' ? clean(data.grade) : null;
@@ -135,7 +135,7 @@ export async function onRequestPost(context) {
       const htmlBody = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
           <div style="background-color: #14284b; color: #fff; padding: 20px; text-align: center;">
-            <h2 style="margin: 0; color: #c69a52;">NextGen Academy</h2>
+            <h2 style="margin: 0; color: #c69a52;">NextGen Educational Center</h2>
             <p style="margin: 5px 0 0 0; font-size: 14px;">${formTitle}</p>
           </div>
           <div style="padding: 24px; background-color: #fafafa;">
@@ -161,7 +161,7 @@ export async function onRequestPost(context) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: env.FROM_EMAIL || 'NextGen Academy <onboarding@resend.dev>',
+          from: env.FROM_EMAIL || 'NextGen Educational Center <onboarding@resend.dev>',
           to: [TARGET_EMAIL],
           reply_to: email,
           subject: emailSubject,

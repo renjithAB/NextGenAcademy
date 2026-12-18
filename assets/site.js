@@ -116,7 +116,7 @@ try { var h = document.querySelector(".hero"), o = new IntersectionObserver(func
                 turnstileToken: tsToken,
                 page: location.href,
                 sent: new Date().toISOString(),
-                _subject: 'NextGen Academy - New ' + formTitle + ' from ' + parentName,
+                _subject: 'NextGen Educational Center - New ' + formTitle + ' from ' + parentName,
                 _template: 'table',
                 _captcha: 'false',
                 _replyto: email,
